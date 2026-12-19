@@ -1,84 +1,14 @@
 # LiteLLM gateway config for the Beenkorp Umbrel app.
-# Lives in the app data folder; edit it there and restart the app.
-# NO real keys in this file — every key is read from an environment variable
-# set in data/litellm.env (see litellm.env.example next to this file).
-# Delete or comment out models for providers you don't use; a model whose
-# key env var is empty will simply error if called.
-# Model names change often — check each provider's current catalog.
-
-model_list:
-  # --- OpenAI ---
-  - model_name: gpt
-    litellm_params:
-      model: openai/gpt-5-mini
-      api_key: os.environ/OPENAI_API_KEY
-
-  # --- Anthropic ---
-  - model_name: claude
-    litellm_params:
-      model: anthropic/claude-sonnet-4-5
-      api_key: os.environ/ANTHROPIC_API_KEY
-
-  # --- Google Gemini ---
-  - model_name: gemini
-    litellm_params:
-      model: gemini/gemini-2.5-flash
-      api_key: os.environ/GEMINI_API_KEY
-
-  # --- OpenRouter (one key, many models) ---
-  - model_name: openrouter
-    litellm_params:
-      model: openrouter/openai/gpt-5-mini
-      api_key: os.environ/OPENROUTER_API_KEY
-
-  # --- Groq ---
-  - model_name: groq
-    litellm_params:
-      model: groq/llama-3.3-70b-versatile
-      api_key: os.environ/GROQ_API_KEY
-
-  # --- Mistral ---
-  - model_name: mistral
-    litellm_params:
-      model: mistral/mistral-large-latest
-      api_key: os.environ/MISTRAL_API_KEY
-
-  # --- Ollama (local, no key) ---
-  # Points at an Ollama running on the Umbrel host itself. For Ollama on
-  # another LAN machine, replace host.docker.internal with that machine's IP.
-  - model_name: local
-    litellm_params:
-      model: ollama/llama3.1
-      api_base: http://host.docker.internal:11434
-
-# --- A2A agents (Agent2Agent protocol) ---
-# LiteLLM is also an A2A gateway. Easiest path: Admin UI -> Agentic -> Agents
-# -> Add New Agent (name + agent URL + protocol version 1.0 or 0.3).
-# Or declare agents here (config-defined agents can't be edited in the UI;
-# change this file and restart). Uncomment and fill in your agent's URL:
-#
-# agents:
-#   - agent_name: my-agent
-#     agent_card_params:
-#       name: "My Agent"
-#       url: "http://host.docker.internal:10001"
-#       protocolVersion: "1.0"   # or "0.3"
-#     # litellm_params:          # optional per-agent auth
-#     #   api_key: os.environ/MY_AGENT_API_KEY
-#
-# Then clients can:
-#   GET  /v1/agents                                  list agents
-#   GET  /a2a/{agent_name}/.well-known/agent.json    proxied agent card
-#   POST /a2a/{agent_name}                           A2A JSON-RPC (message/send, tasks/get, ...)
-#   or call it like a model: model "a2a/my-agent" on /v1/chat/completions
-# Auth: Authorization: Bearer <virtual key> (or x-litellm-api-key).
+# Models are managed in the Admin UI (Models + Endpoints) and stored in
+# Postgres — NOT here. This file only holds gateway settings.
+# No real keys in this file.
 
 general_settings:
   # Master key comes from the LITELLM_MASTER_KEY env var, which compose sets
   # to "sk-" + your Umbrel app password. Never hardcode a key here.
   master_key: os.environ/LITELLM_MASTER_KEY
-  # Store models/agents/keys added in the Admin UI in Postgres, so virtual
-  # keys and UI-added A2A agents survive restarts.
+  # Store models/agents/keys added in the Admin UI in Postgres, so they
+  # survive restarts.
   store_model_in_db: true
 
 litellm_settings:
