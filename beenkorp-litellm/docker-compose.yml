@@ -19,6 +19,8 @@ services:
       # app details (deterministicPassword). Use it for the admin UI login
       # and to mint virtual keys; give clients virtual keys, not this.
       LITELLM_MASTER_KEY: sk-${APP_PASSWORD}
+      UI_USERNAME: admin
+      UI_PASSWORD: ${APP_PASSWORD}
       DATABASE_URL: postgresql://litellm:${APP_PASSWORD}@db:5432/litellm
       STORE_MODEL_IN_DB: "True"
       # Provider keys come from data/litellm.env (see litellm.env.example).

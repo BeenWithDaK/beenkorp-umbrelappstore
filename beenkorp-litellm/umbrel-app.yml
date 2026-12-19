@@ -2,7 +2,7 @@ manifestVersion: 1
 id: beenkorp-litellm
 category: ai
 name: LiteLLM Gateway
-version: "1.108.31"
+version: "1.108.32"
 tagline: "One OpenAI-compatible endpoint for all your AI APIs — plus A2A agents"
 description: >-
   LiteLLM Proxy unifies many AI providers (OpenAI, Anthropic, Google Gemini,
@@ -23,6 +23,6 @@ support: https://docs.litellm.ai/docs/proxy/quick_start
 port: 4001
 path: /ui
 deterministicPassword: true
-# PLACEHOLDER: fix this URL after publishing the store repo (owner/repo/branch).
-icon: https://raw.githubusercontent.com/BeenWithDaK/beenkorp-umbrelappstore/main/beenkorp-litellm/icon.svg
+defaultUsername: admin
+icon: https://raw.githubusercontent.com/BeenWithDaK/beenkorp-umbrelappstore/master/beenkorp-litellm/icon.svg
 gallery: []
