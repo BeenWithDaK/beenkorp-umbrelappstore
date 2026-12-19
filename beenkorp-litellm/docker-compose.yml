@@ -1,0 +1,52 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: beenkorp-litellm_web_1
+      APP_PORT: 4000
+      # LiteLLM does its own auth (master key / virtual keys). Umbrel proxy
+      # auth would break API clients, so it is off; the port is LAN/Tailscale
+      # only — never port-forward it to the public internet.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    # Pinned LTS release, verified published as ghcr.io/berriai/litellm:v1.108.31
+    # (LiteLLM release notes, Dec 13, 2026). Bump tag + manifest version together.
+    image: ghcr.io/berriai/litellm:v1.108.31
+    restart: on-failure
+    command: --config /app/config.yaml --port 4000
+    environment:
+      # Master key = "sk-" + the Umbrel-generated app password shown in the
+      # app details (deterministicPassword). Use it for the admin UI login
+      # and to mint virtual keys; give clients virtual keys, not this.
+      LITELLM_MASTER_KEY: sk-${APP_PASSWORD}
+      DATABASE_URL: postgresql://litellm:${APP_PASSWORD}@db:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+      # Provider keys come from data/litellm.env (see litellm.env.example).
+      # Empty defaults keep the app booting before any keys are added.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+    env_file:
+      # Optional: create data/litellm.env from litellm.env.example, then restart.
+      - path: ${APP_DATA_DIR}/data/litellm.env
+        required: false
+    volumes:
+      - ${APP_DATA_DIR}/data/config.yaml:/app/config.yaml:ro
+    extra_hosts:
+      # Lets the Ollama example reach a host/LAN Ollama via host.docker.internal.
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    restart: on-failure
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${APP_PASSWORD}
+      POSTGRES_DB: litellm
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data

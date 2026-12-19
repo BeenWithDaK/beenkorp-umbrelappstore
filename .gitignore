@@ -1,1 +1,4 @@
-.DS_Store
+# Real provider keys — never commit
+litellm.env
+**/litellm.env
+.env

@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: beenkorp-litellm
+category: ai
+name: LiteLLM Gateway
+version: "1.108.31"
+tagline: "One OpenAI-compatible endpoint for all your AI APIs — plus A2A agents"
+description: >-
+  LiteLLM Proxy unifies many AI providers (OpenAI, Anthropic, Google Gemini,
+  OpenRouter, Groq, Mistral, local Ollama, and 100+ more) behind a single
+  OpenAI-compatible API with virtual keys, spend tracking, and an admin UI.
+  It also acts as an Agent2Agent (A2A) gateway: register A2A agents in the UI
+  or config.yaml and invoke them through the same endpoint, keys, and logs.
+  Provider API keys live only in this app's data folder on your Umbrel.
+releaseNotes: >-
+  Initial Beenkorp community-store release, packaging LiteLLM v1.108.31 (LTS).
+developer: Beenkorp
+website: https://docs.litellm.ai
+dependencies: []
+repo: https://github.com/BerriAI/litellm
+support: https://docs.litellm.ai/docs/proxy/quick_start
+# Umbrel dashboard / API port for this app. Change here AND in docker-compose
+# app_proxy if 4001 clashes with another installed app.
+port: 4001
+path: /ui
+deterministicPassword: true
+# PLACEHOLDER: fix this URL after publishing the store repo (owner/repo/branch).
+icon: https://raw.githubusercontent.com/BeenWithDaK/beenkorp-umbrelappstore/main/beenkorp-litellm/icon.svg
+gallery: []
