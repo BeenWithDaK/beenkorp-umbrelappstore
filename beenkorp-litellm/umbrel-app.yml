@@ -24,5 +24,5 @@ port: 4001
 path: /ui
 deterministicPassword: true
 defaultUsername: admin
-icon: https://raw.githubusercontent.com/BeenWithDaK/beenkorp-umbrelappstore/master/beenkorp-litellm/icon.svg
+icon: https://raw.githubusercontent.com/BeenWithDaK/beenkorp-umbrelappstore/master/beenkorp-litellm/icon.png
 gallery: []
