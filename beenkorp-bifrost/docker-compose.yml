@@ -11,6 +11,9 @@ services:
   web:
     # Pinned release; bump tag + manifest version together.
     image: maximhq/bifrost:v2.9.2
+    # Umbrel app-data dirs are root-owned; Bifrost's default UID 1000 cannot
+    # write config.db/logs.db there (verified Dec 19, 2026 install log).
+    user: "0:0"
     restart: on-failure
     environment:
       APP_HOST: 0.0.0.0

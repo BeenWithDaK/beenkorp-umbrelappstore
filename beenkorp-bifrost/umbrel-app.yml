@@ -2,7 +2,7 @@ manifestVersion: 1
 id: beenkorp-bifrost
 category: ai
 name: Bifrost Gateway
-version: "2.9.2"
+version: "2.9.3"
 tagline: "One simple OpenAI-compatible endpoint for all your AI APIs"
 description: >-
   Bifrost unifies AI providers (OpenAI, Anthropic, Google Gemini, Mistral,
