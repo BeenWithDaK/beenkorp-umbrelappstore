@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: beenkorp-bifrost
+category: ai
+name: Bifrost Gateway
+version: "2.9.2"
+tagline: "One simple OpenAI-compatible endpoint for all your AI APIs"
+description: >-
+  Bifrost unifies AI providers (OpenAI, Anthropic, Google Gemini, Mistral,
+  Groq, local Ollama, custom OpenAI-compatible endpoints, and more) behind a
+  single OpenAI-compatible API with virtual keys, budgets, fallbacks, and a
+  clean web dashboard. No config file and no separate database — add
+  providers and models in the UI. On first run, when asked for a setup
+  token, enter the Umbrel app password from this app's details, then create
+  your admin account. Provider API keys live only in this app's data folder
+  on your Umbrel. LAN/Tailscale only — never port-forward it publicly.
+releaseNotes: >-
+  Initial Beenkorp community-store release, packaging Bifrost v2.9.2.
+developer: Beenkorp
+website: https://docs.getbifrost.ai
+dependencies: []
+repo: https://github.com/maximhq/bifrost
+support: https://docs.getbifrost.ai
+port: 4002
+path: ""
+deterministicPassword: true
+defaultUsername: admin
+icon: https://raw.githubusercontent.com/BeenWithDaK/beenkorp-umbrelappstore/master/beenkorp-bifrost/icon.png
+gallery: []

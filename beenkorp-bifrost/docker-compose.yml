@@ -1,0 +1,30 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: beenkorp-bifrost_web_1
+      APP_PORT: 8080
+      # Bifrost does its own dashboard auth (admin account created on first
+      # run). Umbrel proxy auth would break API clients, so it is off; the
+      # port is LAN/Tailscale only — never port-forward it publicly.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    # Pinned release; bump tag + manifest version together.
+    image: maximhq/bifrost:v2.9.2
+    restart: on-failure
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8080"
+      APP_DIR: /app/data
+      # First-run bootstrap: when the dashboard asks for a setup token,
+      # enter the Umbrel app password shown in this app's details.
+      # Then create your admin account (username + your own password).
+      BIFROST_SETUP_TOKEN: ${APP_PASSWORD}
+      # Stable secret encrypting stored provider keys. Derived from the
+      # Umbrel app password so it survives restarts/reinstalls.
+      BIFROST_ENCRYPTION_KEY: ${APP_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    extra_hosts:
+      # Lets Bifrost reach a host/LAN Ollama via host.docker.internal.
+      - "host.docker.internal:host-gateway"
